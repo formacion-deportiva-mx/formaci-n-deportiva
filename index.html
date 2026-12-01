@@ -1,0 +1,2074 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formación Deportiva — Ciencias del Deporte y Formación Continua</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Lobster&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      /* Paleta cálida equilibrada y sobria */
+      --warm-base: #f8f3eb;
+      --warm-gold: #d99b26;
+      --warm-orange: #c85a32;
+      --warm-coral: #9e3b33;
+      --pure-white: #ffffff;
+      --deep-black: #1c1917;
+      --muted-ink: #44403c;
+      --soft-tint: #f3eadc;
+
+      --font-display: "Fredoka", "Plus Jakarta Sans", sans-serif;
+      --font-script: "Lobster", cursive, sans-serif;
+      --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+      --shadow-solid: 0 7px 0 var(--deep-black);
+      --shadow-card: 0 5px 0 var(--deep-black);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      font-size: 16px;
+      color: var(--deep-black);
+      background-color: var(--warm-base);
+      background-image:
+        radial-gradient(ellipse 40% 34% at 6% 10%, rgba(200, 90, 50, 0.28) 0%, rgba(200, 90, 50, 0.28) 66%, transparent 68%),
+        radial-gradient(ellipse 44% 36% at 94% 12%, rgba(217, 155, 38, 0.3) 0%, rgba(217, 155, 38, 0.3) 66%, transparent 68%),
+        radial-gradient(ellipse 46% 38% at 88% 80%, rgba(158, 59, 51, 0.24) 0%, rgba(158, 59, 51, 0.24) 64%, transparent 66%),
+        radial-gradient(ellipse 40% 34% at 12% 86%, rgba(217, 155, 38, 0.24) 0%, rgba(217, 155, 38, 0.24) 64%, transparent 66%),
+        linear-gradient(135deg, #fbf7f0 0%, #f4eadc 52%, #ecdec9 100%);
+      background-attachment: fixed;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Control estricto de vistas */
+    .vista {
+      display: none !important;
+    }
+
+    .vista.activa {
+      display: block !important;
+      animation: fadeView 0.22s ease;
+    }
+
+    #vista-inicio.vista.activa {
+      display: flex !important;
+    }
+
+    @keyframes fadeView {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Encabezado superior redondeado */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      padding: 0.85rem 1.25rem 0.3rem;
+    }
+
+    .nav-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      background-color: var(--pure-white);
+      border: 2.5px solid var(--deep-black);
+      border-radius: var(--radius-pill);
+      padding: 0.45rem 0.85rem 0.45rem 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-card);
+    }
+
+    .brand-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      background: transparent;
+      border: none;
+      color: var(--deep-black);
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .brand-logo-frame {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid var(--deep-black);
+      background-color: #fbf6ee;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.9rem;
+      line-height: 1.04;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-link-btn {
+      background: transparent;
+      border: 2px solid transparent;
+      color: var(--deep-black);
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 0.4rem 0.85rem;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .nav-link-btn:hover {
+      background-color: var(--soft-tint);
+    }
+
+    .nav-link-btn.activa {
+      background-color: var(--warm-gold);
+      color: var(--deep-black);
+      border-color: var(--deep-black);
+      font-weight: 800;
+    }
+
+    /* Contenedor de página */
+    .page-section {
+      padding: 2.3rem 1.25rem 3.8rem;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    /* Jerarquía tipográfica equilibrada */
+    .page-title {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      line-height: 1.04;
+      color: var(--warm-orange);
+      -webkit-text-stroke: 2px var(--deep-black);
+      paint-order: stroke fill;
+      text-shadow: 0 5px 0 var(--deep-black);
+      margin-bottom: 0.75rem;
+    }
+
+    .page-subtitle {
+      display: block;
+      background-color: var(--pure-white);
+      border: 2.5px solid var(--deep-black);
+      border-radius: var(--radius-lg);
+      padding: 0.8rem 1.2rem;
+      color: var(--deep-black);
+      font-size: 1.02rem;
+      font-weight: 600;
+      max-width: 780px;
+      margin-bottom: 1.9rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    /* Botones reutilizables */
+    .btn-gold-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      background-color: var(--deep-black);
+      color: var(--pure-white);
+      border: 2px solid var(--deep-black);
+      border-radius: var(--radius-pill);
+      padding: 0.7rem 1.4rem;
+      font-family: var(--font-display);
+      font-size: 0.94rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .btn-gold-pill:hover {
+      transform: translateY(-2px);
+      background-color: var(--warm-orange);
+      color: var(--pure-white);
+    }
+
+    .btn-outline-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      background-color: var(--warm-gold);
+      color: var(--deep-black);
+      border: 2px solid var(--deep-black);
+      border-radius: var(--radius-pill);
+      padding: 0.7rem 1.4rem;
+      font-family: var(--font-display);
+      font-size: 0.94rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.16s ease, background-color 0.16s ease;
+    }
+
+    .btn-outline-pill:hover {
+      transform: translateY(-2px);
+      background-color: var(--pure-white);
+    }
+
+    /* 1. INICIO */
+    #vista-inicio.inicio-full {
+      flex: 1;
+      width: 100%;
+      align-items: center;
+      padding: 1.6rem 1.25rem 3.4rem;
+    }
+
+    .inicio-hero-inner {
+      max-width: 1180px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .inicio-top-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1.75rem;
+      align-items: stretch;
+    }
+
+    @media (max-width: 920px) {
+      .inicio-top-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .inicio-texto-box {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      background: linear-gradient(150deg, var(--pure-white) 0%, #f6efe4 100%);
+      border: 2.5px solid var(--deep-black);
+      border-radius: var(--radius-xl);
+      padding: 2rem 2rem 1.9rem;
+      box-shadow: var(--shadow-solid);
+    }
+
+    /* Bloque de Logo Grande al lado del Título */
+    .inicio-brand-hero {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      margin-bottom: 1.05rem;
+    }
+
+    @media (max-width: 560px) {
+      .inicio-brand-hero {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.85rem;
+      }
+    }
+
+    .inicio-hero-logo-large {
+      width: 148px;
+      height: 148px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid var(--deep-black);
+      background-color: #fbf6ee;
+      box-shadow: 0 5px 0 var(--deep-black);
+      flex-shrink: 0;
+    }
+
+    .inicio-hero-logo-large img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .inicio-overlay-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.65rem, 5.1vw, 4.15rem);
+      font-weight: 700;
+      line-height: 0.94;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      color: var(--warm-gold);
+      -webkit-text-stroke: 2.2px var(--deep-black);
+      paint-order: stroke fill;
+      text-shadow: 0 5px 0 var(--deep-black);
+      margin: 0;
+    }
+
+    .inicio-overlay-title span {
+      display: block;
+      color: var(--warm-orange);
+    }
+
+    .inicio-script-quote {
+      font-family: var(--font-script);
+      font-size: clamp(1.35rem, 2.3vw, 1.78rem);
+      color: var(--deep-black);
+      line-height: 1.15;
+      margin-bottom: 0.85rem;
+    }
+
+    .inicio-overlay-summary {
+      font-family: var(--font-body);
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--muted-ink);
+      max-width: 540px;
+      margin-bottom: 0.85rem;
+    }
+
+    .inicio-sub-note {
+      font-size: 0.94rem;
+      color: var(--muted-ink);
+      margin-bottom: 1.45rem;
+      padding-left: 0.85rem;
+      border-left: 3px solid var(--warm-orange);
+    }
+
+    .inicio-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    /* Columna derecha del inicio */
+    .inicio-showcase-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      justify-content: space-between;
+    }
+
+    /* Tarjeta Club Linces destacada */
+    .inicio-linces-spotlight {
+      background: linear-gradient(135deg, var(--pure-white) 0%, #f5ead8 100%);
+      border: 2.5px solid var(--deep-black);
+      border-radius: var(--radius-xl);
+      padding: 1.4rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      box-shadow: var(--shadow-solid);
+      transition: transform 0.18s ease;
+    }
+
+    .inicio-linces-spotlight:hover {
+      transform: translateY(-3px);
+    }
+
+    .inicio-linces-left {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .inicio-linces-avatar {
+      width: 90px;
+      height: 90px;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 2px solid var(--deep-black);
+      background-color: var(--warm-gold);
+      flex-shrink: 0;
+    }
+
+    .inicio-linces-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .inicio-badge-tag {
+      display: inline-block;
+      background-color: var(--warm-coral);
+      color: var(--pure-white);
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.18rem 0.65rem;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--deep-black);
+      margin-bottom: 0.3rem;
+    }
+
+    .inicio-linces-title {
+      font-family: var(--font-display);
+      font-size: 1.72rem;
+      line-height: 0.98;
+      text-transform: uppercase;
+      color: var(--warm-orange);
+      -webkit-text-stroke: 1.3px var(--deep-black);
+      paint-order: stroke fill;
+      text-shadow: 0 3px 0 var(--deep-black);
+      margin-bottom: 0.3rem;
+    }
+
+    .inicio-linces-desc {
+      font-size: 0.91rem;
+      font-weight: 600;
+      color: var(--deep-black);
+      max-width: 245px;
+    }
+
+    .circle-arrow-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 2px solid var(--deep-black);
+      background-color: var(--warm-gold);
+      color: var(--deep-black);
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.16s ease, transform 0.16s ease, color 0.16s ease;
+    }
+
+    .circle-arrow-btn:hover {
+      background-color: var(--warm-coral);
+      color: var(--pure-white);
+      transform: translateX(3px);
+    }
+
+    /* Tarjeta cálida sobria de Ponentes & Masterclasses (Prácticas Online) */
+    .inicio-master-teaser {
+      background: linear-gradient(135deg, var(--warm-orange) 0%, var(--warm-coral) 100%);
+      color: var(--pure-white);
+      border: 2.5px solid var(--deep-black);
+      border-radius: var(--radius-xl);
+      padding: 1.4rem 1.5rem;
+      box-shadow: var(--shadow-solid);
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      transition: transform 0.18s ease;
+    }
+
+    .inicio-master-teaser:hover {
+      transform: translateY(-3px);
+    }
+
+    .teaser-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .teaser-pill {
+      background-color: var(--warm-gold);
+      color: var(--deep-black);
+      border: 1.5px solid var(--deep-black);
+      font-family: var(--font-display);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 0.22rem 0.75rem;
+      border-radius: var(--radius-pill);
+    }
+
+    .teaser-online-tag {
+      background-color: var(--deep-black);
+      color: var(--pure-white);
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.22rem 0.75rem;
+      border-radius: var(--radius-pill);
+    }
+
+    .teaser-title {
+      font-family: var(--font-display);
+      font-size: 1.44rem;
+      line-height: 1.1;
+      color: var(--pure-white);
+    }
+
+    .teaser-title span {
+      color: #fde68a;
+    }
+
+    .teaser-avatars-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .avatar-stack {
+      display: flex;
+      align-items: center;
+    }
+
+    .avatar-stack img {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 18%;
+      border: 2px solid var(--deep-black);
+      margin-left: -10px;
+      background-color: var(--pure-white);
+    }
+
+    .avatar-stack img:first-child {
+      margin-left: 0;
+    }
+
+    .teaser-link-btn {
+      background-color: var(--deep-black);
+      color: var(--pure-white);
+      border: 2px solid var(--deep-black);
+      border-radius: var(--radius-pill);
+      padding: 0.52rem 1.1rem;
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .teaser-link-btn:hover {
+      background-color: var(--warm-gold);
+      color: var(--deep-black);
+    }
+
+    /* Tarjeta de cifras clave en inicio */
+    .inicio-stats-card {
+      background-color: var(--warm-gold);
+      border: 2.5px solid var(--deep-black);
+      border-radius: var(--radius-xl);
+      padding: 1.1rem 1.3rem;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.65rem;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+    }
+
+    .stat-unit strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      line-height: 1;
+      color: var(--deep-black);
+    }
+
+    .stat-unit span {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--deep-black);
+    }
+
+    /* 2. NOSOTROS */
+    .nosotros-banner {
+      background-color: var(--pure-white);
+      border: 2.5px solid var(--deep-black);
+      border-radius: var(--radius-xl);
+      padding: 2.1rem;
+      margin-bottom: 1.55rem;
+      box-shadow: var(--shadow-solid);
+    }
+
+    .nosotros-banner h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5vw, 3.7rem);
+      text-transform: uppercase;
+      line-height: 0.98;
+      color: var(--warm-orange);
+      -webkit-text-stroke: 2px var(--deep-black);
+      paint-order: stroke fill;
+      text-shadow: 0 4px 0 var(--deep-black);
+      margin-bottom: 0.65rem;
+    }
+
+    .nosotros-banner p {
+      color: var(--deep-black);
+      font-size: 1.04rem;
+      font-weight: 600;
+      max-width: 780px;
+      margin-bottom: 0.65rem;
+    }
+
+    .nosotros-banner .nosotros-extra {
+      font-size: 0.96rem;
+      font-weight: 500;
+      color: var(--muted-ink);
+      margin-bottom: 0;
+    }
+
+    .pilares-strip {
+      background-color: var(--pure-white);
+      border: 2.5px solid var(--deep-black);
+      border-radius: var(--radius-xl);
+      padding: 1.75rem 1.25rem;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      margin-bottom: 2.6rem;
+      box-shadow: var(--shadow-solid);
+    }
+
+    @media (max-width: 860px) {
+      .pilares-strip {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.2rem;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .pilares-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .pilar-item {
+      text-align: center;
+      padding: 0.4rem 1rem;
+      border-right: 2px solid rgba(28, 25, 23, 0.14);
+    }
+
+    .pilar-item:last-child {
+      border-right: none;
+    }
+
+    @media (max-width: 860px) {
+      .pilar-item {
+        border-right: none;
+      }
+    }
+
+    .pilar-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background-color: var(--warm-gold);
+      border: 2px solid var(--deep-black);
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 0.55rem;
+    }
+
+    .pilar-item:nth-child(2) .pilar-icon {
+      background-color: var(--warm-orange);
+      color: var(--pure-white);
+    }
+
+    .pilar-item:nth-child(3) .pilar-icon {
+      background-color: var(--warm-coral);
+      color: var(--pure-white);
+    }
+
+    .pilar-item:nth-child(4) .pilar-icon {
+      background-color: var(--deep-black);
+      color: var(--warm-gold);
+    }
+
+    .pilar-item h3 {
+      font-family: var(--font-display);
+      font-size: 1.26rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .pilar-item p {
+      font-size: 0.94rem;
+      font-weight: 500;
+      color: var(--muted-ink);
+    }
+
+    .equipo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 1.45rem;
+    }
+
+    .equipo-card {
+      background-color: var(--pure-white);
+      border: 2.5px solid var(--deep-black);
+      border-radius: var(--radius-lg);
+      padding: 1.65rem 1.3rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      justify-content: space-between;
+      gap: 0.9rem;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.18s ease;
+    }
+
+    .equipo-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .integrante-photo-frame {
+      width: 116px;
+      height: 116px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2.5px solid var(--deep-black);
+      background-color: var(--warm-gold);
+      margin: 0 auto 0.75rem;
+    }
+
+    .integrante-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 18%;
+      display: block;
+    }
+
+    .equipo-nombre {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      line-height: 1.14;
+    }
+
+    .equipo-rol {
+      font-size: 0.93rem;
+      font-weight: 700;
+      color: var(--warm-coral);
+    }
+
+    .equipo-resumen-corto {
+      font-size: 0.88rem;
+      color: var(--muted-ink);
+      line-height: 1.48;
+    }
+
+    /* 3. SERVICIOS */
+    .cards-dark-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .service-box {
+      background-color: var(--pure-white);
+      border: 2.5px solid var(--deep-black);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+      box-shadow: var(--shadow-solid);
+    }
+
+    .service-box:nth-child(2) {
+      background-color: #f6ebd7;
+    }
+
+    .service-box:nth-child(3) {
+      background-color: #f3e4d6;
+    }
+
+    .service-tag {
+      display: inline-block;
+      background-color: var(--warm-gold);
+      border: 1.5px solid var(--deep-black);
+      color: var(--deep-black);
+      font-family: var(--font-display);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      padding: 0.2rem 0.7rem;
+      border-radius: var(--radius-pill);
+      margin-bottom: 0.65rem;
+    }
+
+    .service-box h3 {
+      font-family: var(--font-display);
+      font-size: 1.44rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .service-box p {
+      color: var(--deep-black);
+      font-weight: 500;
+      font-size: 0.96rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .service-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.42rem;
+      font-size: 0.9rem;
+      color: var(--muted-ink);
+    }
+
+    .service-bullets li::before {
+      content: "✓ ";
+      color: var(--warm-coral);
+      font-weight: 800;
+    }
+
+    /* 4. MASTERCLASSES */
+    .master-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.55rem;
+    }
+
+    .master-card {
+      background-color: var(--pure-white);
+      border: 2.5px solid var(--deep-black);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-solid);
+      transition: transform 0.18s ease;
+    }
+
+    .master-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .master-banner {
+      height: 180px;
+      padding: 1.15rem;
+      border-bottom: 2.5px solid var(--deep-black);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 0.5rem;
+      color: var(--pure-white);
+      font-family: var(--font-display);
+      font-size: 0.94rem;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .master-banner.b1 {
+      background-image:
+        linear-gradient(180deg, rgba(28, 25, 23, 0.2) 0%, rgba(28, 25, 23, 0.88) 100%),
+        url("master-1.jpg");
+    }
+
+    .master-banner.b2 {
+      background-image:
+        linear-gradient(180deg, rgba(28, 25, 23, 0.2) 0%, rgba(28, 25, 23, 0.88) 100%),
+        url("master-2.jpg");
+    }
+
+    .master-banner.b3 {
+      background-image:
+        linear-gradient(180deg, rgba(28, 25, 23, 0.2) 0%, rgba(28, 25, 23, 0.88) 100%),
+        url("master-3.png");
+    }
+
+    .badge-mode {
+      background-color: var(--warm-gold);
+      color: var(--deep-black);
+      border: 2px solid var(--deep-black);
+      font-family: var(--font-display);
+      font-weight: 700;
+      padding: 0.24rem 0.78rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.8rem;
+      white-space: nowrap;
+    }
+
+    .master-content {
+      padding: 1.45rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .master-content h3 {
+      font-family: var(--font-display);
+      font-size: 1.36rem;
+      line-height: 1.16;
+      margin-bottom: 0.55rem;
+    }
+
+    .master-meta {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--deep-black);
+      margin-bottom: 0.28rem;
+    }
+
+    .master-resumen {
+      font-size: 0.9rem;
+      color: var(--muted-ink);
+      margin-top: 0.55rem;
+      line-height: 1.5;
+    }
+
+    .master-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-top: 0.5rem;
+      border-top: 1.5px solid rgba(28, 25, 23, 0.12);
+    }
+
+    .pill-en-linea {
+      background-color: var(--warm-orange);
+      border: 2px solid var(--deep-black);
+      color: var(--pure-white);
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0.34rem 0.92rem;
+      border-radius: var(--radius-pill);
+    }
+
+    /* 5. PROYECTOS */
+    .proyectos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1.65rem;
+    }
+
+    .proyecto-card {
+      position: relative;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      border: 2.5px solid var(--deep-black);
+      min-height: 340px;
+      padding: 1.9rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background-color: var(--pure-white);
+      box-shadow: var(--shadow-solid);
+    }
+
+    .proyecto-card:nth-child(2) {
+      background-color: #f5e7ce;
+    }
+
+    .proyecto-card.linces-card .linces-ball-bg {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 46%;
+      height: 100%;
+      background-image:
+        linear-gradient(90deg, var(--pure-white) 0%, rgba(255, 255, 255, 0.3) 48%, rgba(255, 255, 255, 0.08) 100%),
+        url("balon-linces.png");
+      background-size: cover;
+      background-position: right center;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .proyecto-body {
+      position: relative;
+      z-index: 2;
+      max-width: 82%;
+    }
+
+    .proyecto-footer {
+      position: relative;
+      z-index: 2;
+      margin-top: 1.35rem;
+    }
+
+    .linces-logo-box {
+      width: 86px;
+      height: 86px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 2px solid var(--deep-black);
+      background-color: var(--warm-gold);
+      margin-bottom: 0.95rem;
+    }
+
+    .linces-logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .proyecto-top {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .proyecto-emblem {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      background-color: var(--warm-coral);
+      border: 2px solid var(--deep-black);
+      color: var(--pure-white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.28rem;
+      flex-shrink: 0;
+    }
+
+    .proyecto-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.88rem;
+      line-height: 1.05;
+      text-transform: uppercase;
+      margin-bottom: 0.45rem;
+    }
+
+    .proyecto-card p {
+      color: var(--deep-black);
+      font-weight: 600;
+      font-size: 0.98rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .proyecto-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      font-size: 0.9rem;
+      color: var(--muted-ink);
+      font-weight: 500;
+    }
+
+    .proyecto-list li::before {
+      content: "• ";
+      color: var(--warm-coral);
+      font-weight: 800;
+    }
+
+    /* 6. CONTACTO */
+    .contacto-layout {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .contact-info-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      margin-top: 1.1rem;
+    }
+
+    .contact-info-item {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      background-color: var(--pure-white);
+      border: 2.5px solid var(--deep-black);
+      border-radius: var(--radius-lg);
+      padding: 0.9rem 1.1rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .contact-icon-circle {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background-color: var(--warm-gold);
+      border: 2px solid var(--deep-black);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .contact-info-item:nth-child(2) .contact-icon-circle {
+      background-color: var(--warm-orange);
+      color: var(--pure-white);
+    }
+
+    .contact-info-item:nth-child(3) .contact-icon-circle {
+      background-color: var(--warm-coral);
+      color: var(--pure-white);
+    }
+
+    .contact-label {
+      font-family: var(--font-display);
+      font-size: 1.02rem;
+      font-weight: 700;
+    }
+
+    .contact-value {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--muted-ink);
+    }
+
+    .contact-value a {
+      color: var(--deep-black);
+      font-weight: 800;
+      text-decoration: underline;
+    }
+
+    .contact-cream-card {
+      background-color: var(--pure-white);
+      border: 2.5px solid var(--deep-black);
+      border-radius: var(--radius-xl);
+      padding: 2rem 1.85rem;
+      box-shadow: var(--shadow-solid);
+    }
+
+    .contact-cream-card h2 {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      text-transform: uppercase;
+      color: var(--warm-orange);
+      -webkit-text-stroke: 1.3px var(--deep-black);
+      paint-order: stroke fill;
+      text-shadow: 0 3px 0 var(--deep-black);
+      margin-bottom: 0.45rem;
+    }
+
+    .contact-form-intro {
+      font-size: 0.92rem;
+      color: var(--muted-ink);
+      margin-bottom: 1.1rem;
+    }
+
+    .field-group {
+      margin-bottom: 1rem;
+    }
+
+    .field-group label {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 0.94rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .field-group input,
+    .field-group select,
+    .field-group textarea {
+      width: 100%;
+      padding: 0.74rem 0.88rem;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--deep-black);
+      background-color: var(--warm-base);
+      color: var(--deep-black);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+    }
+
+    .field-group input:focus,
+    .field-group select:focus,
+    .field-group textarea:focus {
+      outline: none;
+      background-color: var(--pure-white);
+      border-color: var(--warm-orange);
+    }
+
+    .btn-submit-full {
+      width: 100%;
+      padding: 0.9rem 1.25rem;
+      font-size: 1.02rem;
+    }
+
+    .status-msg {
+      margin-top: 0.75rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+      min-height: 1.2rem;
+    }
+
+    /* Modal perfil / información de proyecto */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(28, 25, 23, 0.74);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      z-index: 200;
+    }
+
+    .modal-backdrop.abierto {
+      display: flex;
+    }
+
+    .modal-box {
+      background-color: var(--pure-white);
+      color: var(--deep-black);
+      border-radius: var(--radius-xl);
+      border: 2.5px solid var(--deep-black);
+      max-width: 600px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 1.9rem;
+      box-shadow: var(--shadow-solid);
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: var(--warm-gold);
+      border: 2px solid var(--deep-black);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .modal-rol {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      margin: 0.35rem 0 0.85rem;
+      color: var(--warm-coral);
+    }
+
+    .modal-desc {
+      color: var(--deep-black);
+      font-size: 0.96rem;
+      white-space: pre-line;
+      line-height: 1.62;
+    }
+
+    .modal-actions {
+      margin-top: 1.35rem;
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--pure-white);
+      border-top: 2.5px solid var(--deep-black);
+      padding: 1.2rem 1.5rem;
+      text-align: center;
+      color: var(--deep-black);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    footer a {
+      color: var(--deep-black);
+      font-weight: 800;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-wrap">
+      <button type="button" class="brand-box" data-ir="inicio">
+        <span class="brand-logo-frame">
+          <img src="logo-principal.jpeg" alt="Logo Formación Deportiva" />
+        </span>
+        <span class="brand-title">FORMACIÓN<br />DEPORTIVA</span>
+      </button>
+
+      <nav aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><button type="button" class="nav-link-btn activa" data-ir="inicio">Inicio</button></li>
+          <li><button type="button" class="nav-link-btn" data-ir="nosotros">Nosotros</button></li>
+          <li><button type="button" class="nav-link-btn" data-ir="servicios">Servicios</button></li>
+          <li><button type="button" class="nav-link-btn" data-ir="masterclasses">Masterclasses</button></li>
+          <li><button type="button" class="nav-link-btn" data-ir="proyectos">Proyectos</button></li>
+          <li><button type="button" class="nav-link-btn" data-ir="contacto">Contacto</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. INICIO -->
+    <section id="vista-inicio" class="vista activa inicio-full">
+      <div class="inicio-hero-inner">
+        <div class="inicio-top-grid">
+          <div class="inicio-texto-box">
+            <div>
+              <!-- Logo grande al lado del título -->
+              <div class="inicio-brand-hero">
+                <div class="inicio-hero-logo-large">
+                  <img src="logo-principal.jpeg" alt="Logo Formación Deportiva" />
+                </div>
+                <h1 class="inicio-overlay-title">
+                  Formación
+                  <span>Deportiva</span>
+                </h1>
+              </div>
+
+              <p class="inicio-script-quote">El conocimiento crece cuando se comparte.</p>
+              <p class="inicio-overlay-summary">
+                Iniciativas que impulsan la formación, el desarrollo y la experiencia deportiva en distintos contextos.
+              </p>
+              <p class="inicio-sub-note">
+                Conectamos la ciencia del deporte, la metodología de entrenamiento y la práctica en cancha para entrenadores, preparadores físicos, docentes y deportistas.
+              </p>
+            </div>
+
+            <div class="inicio-actions">
+              <button type="button" class="btn-gold-pill" data-ir="nosotros">Conoce más →</button>
+              <button type="button" class="btn-outline-pill" data-ir="servicios">Nuestros servicios →</button>
+            </div>
+          </div>
+
+          <div class="inicio-showcase-col">
+            <div class="inicio-linces-spotlight">
+              <div class="inicio-linces-left">
+                <div class="inicio-linces-avatar">
+                  <img src="club-linces.jpg" alt="Logo Club Linces" />
+                </div>
+                <div>
+                  <span class="inicio-badge-tag">Proyecto Destacado</span>
+                  <h2 class="inicio-linces-title">Club<br />Linces</h2>
+                  <p class="inicio-linces-desc">Formación y desarrollo integral de jugadores de baloncesto.</p>
+                </div>
+              </div>
+              <button
+                type="button"
+                class="circle-arrow-btn"
+                data-ir="proyectos"
+                aria-label="Explorar Club Linces"
+              >
+                →
+              </button>
+            </div>
+
+            <div class="inicio-master-teaser">
+              <div class="teaser-top-row">
+                <span class="teaser-pill">Formación Internacional</span>
+                <span class="teaser-online-tag">Prácticas 100% Online</span>
+              </div>
+              <h2 class="teaser-title">
+                Aprende con <span>entrenadores y especialistas</span> de alto rendimiento
+              </h2>
+              <div class="teaser-avatars-row">
+                <div class="avatar-stack">
+                  <img src="fernanda.jpg" alt="María Fernanda Pérez Meza" />
+                  <img src="ignacio.jpg" alt="Ignacio Rodríguez Maiola" />
+                  <img src="ezequiel.jpg" alt="Ezequiel Lavayen" />
+                  <img src="ivan.jpg" alt="MBA Iván Olano Ortega" />
+                </div>
+                <button type="button" class="teaser-link-btn" data-ir="masterclasses">
+                  Ver Masterclasses →
+                </button>
+              </div>
+            </div>
+
+            <div class="inicio-stats-card">
+              <div class="stat-unit">
+                <strong>4</strong>
+                <span>Especialistas</span>
+              </div>
+              <div class="stat-unit">
+                <strong>+10</strong>
+                <span>Países de alcance</span>
+              </div>
+              <div class="stat-unit">
+                <strong>100%</strong>
+                <span>Práctica real</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. NOSOTROS -->
+    <section id="vista-nosotros" class="vista page-section">
+      <div class="container">
+        <div class="nosotros-banner">
+          <h1>Nosotros</h1>
+          <p>
+            Formación Deportiva es un proyecto orientado a la formación, actualización y
+            desarrollo integral en el ámbito deportivo.
+          </p>
+          <p class="nosotros-extra">
+            Integramos conocimientos de Ciencias del Deporte, preparación física, psicología aplicada y liderazgo para fortalecer tanto a quienes enseñan como a quienes compiten, creando redes de aprendizaje colaborativo dentro y fuera de la cancha.
+          </p>
+        </div>
+
+        <div class="pilares-strip">
+          <div class="pilar-item">
+            <div class="pilar-icon" aria-hidden="true">◎</div>
+            <h3>Misión</h3>
+            <p>Generar espacios de aprendizaje y desarrollo que contribuyan a la formación integral en el deporte.</p>
+          </div>
+
+          <div class="pilar-item">
+            <div class="pilar-icon" aria-hidden="true">◈</div>
+            <h3>Visión</h3>
+            <p>Ser un referente en la formación y actualización de profesionales del deporte a nivel nacional.</p>
+          </div>
+
+          <div class="pilar-item">
+            <div class="pilar-icon" aria-hidden="true">❖</div>
+            <h3>Filosofía</h3>
+            <p>El conocimiento crece cuando se comparte.</p>
+          </div>
+
+          <div class="pilar-item">
+            <div class="pilar-icon" aria-hidden="true">▮</div>
+            <h3>Objetivos</h3>
+            <p>Promover el aprendizaje, la colaboración y la aplicación práctica del conocimiento deportivo.</p>
+          </div>
+        </div>
+
+        <h2 class="page-title" style="font-size: clamp(1.95rem, 3.8vw, 2.8rem);">Nuestro equipo y colaboradores</h2>
+        <p class="page-subtitle">Profesionales con trayectoria nacional e internacional comprometidos con la formación y el desarrollo deportivo.</p>
+
+        <div class="equipo-grid">
+          <article class="equipo-card">
+            <div>
+              <div class="integrante-photo-frame">
+                <img src="fernanda.jpg" alt="María Fernanda Pérez Meza" />
+              </div>
+              <h3 class="equipo-nombre">María Fernanda<br />Pérez Meza</h3>
+              <p class="equipo-rol">Lic. en Ciencias del Deporte · Entrenadora de Baloncesto</p>
+            </div>
+            <p class="equipo-resumen-corto">
+              Especialista en desarrollo formativo, psicología del deporte y detección de talento juvenil en CDMX.
+            </p>
+            <button
+              type="button"
+              class="btn-gold-pill"
+              data-perfil="María Fernanda Pérez Meza"
+              data-rol="Lic. en Ciencias del Deporte · Entrenadora de Baloncesto"
+              data-bio="• Formación: Lic. en Ciencias del Deporte (Universidad La Salle Nezahualcóyotl, 2020-2024) con diplomados en Psicología del Deporte, Acondicionamiento Físico y Psicología Educativa.
+• Experiencia principal: Entrenadora y evaluadora de talento en Club Amazonas y Evaluación de Talento CDMX (2023-Actualidad), entrenadora en campamentos FLOWGAME (2025-2026) y comité organizador de Copa Amazonas.
+• Logros destacados: Campeones Estatales CDMX en Liga Telmex Telcel 2026, pases a nacionales y regionales de Minibasket y convocatorias a selecciones y tryouts."
+            >
+              Ver perfil completo →
+            </button>
+          </article>
+
+          <article class="equipo-card">
+            <div>
+              <div class="integrante-photo-frame">
+                <img src="ignacio.jpg" alt="Ignacio Rodríguez Maiola" />
+              </div>
+              <h3 class="equipo-nombre">Ignacio<br />Rodríguez Maiola</h3>
+              <p class="equipo-rol">Entrenador nacional de básquetbol nivel 3 (Argentina)</p>
+            </div>
+            <p class="equipo-resumen-corto">
+              TDSE Certified (USA), Profesor de Educación Física y disertante internacional en más de 9 países.
+            </p>
+            <button
+              type="button"
+              class="btn-gold-pill"
+              data-perfil="Ignacio Rodríguez Maiola"
+              data-rol="Entrenador nacional de básquetbol nivel 3 (Argentina)"
+              data-bio="• TDSE Certified (Technique Driven Skill Enhancement) (USA)
+• Profesor de Educación Física
+• Coach Ontológico Laboral
+• Más de 12 años de experiencia: equipos de ramas femeninas y masculinas desde mini básquet hasta primera división a nivel amateur y profesional (Liga Federal, Argentina), tecnificaciones, campus y capacitaciones brindadas en diferentes países (Argentina, Uruguay, Chile, Colombia, Perú, México, Puerto Rico, USA, España)
+• ACTUALMENTE: Coordinador de NR Basketball (Buenos Aires), disertante en campus (Argentina, Chile), colaborador apartado técnico FLOWGAME Basketball"
+            >
+              Ver perfil completo →
+            </button>
+          </article>
+
+          <article class="equipo-card">
+            <div>
+              <div class="integrante-photo-frame">
+                <img src="ezequiel.jpg" alt="Ezequiel Lavayen" />
+              </div>
+              <h3 class="equipo-nombre">Ezequiel<br />Lavayen</h3>
+              <p class="equipo-rol">Acondicionamiento Físico y Desarrollo Técnico</p>
+            </div>
+            <p class="equipo-resumen-corto">
+              25 años entrenando equipos profesionales (Diablos Rojos CDMX, Fuerza Regia) y selecciones mundialistas.
+            </p>
+            <button
+              type="button"
+              class="btn-gold-pill"
+              data-perfil="Ezequiel Lavayen"
+              data-rol="Profesor · Especialista en Acondicionamiento Físico y Desarrollo de Habilidades Técnicas"
+              data-bio="• Desde hace 25 años entrena equipos profesionales en Latinoamérica como especialista en Acondicionamiento Físico y Desarrollo de Habilidades Técnicas en Argentina.
+• En México actualmente trabaja en Diablos Rojos de CDMX, ha pasado por Fuerza Regia de Monterrey y El Calor de Cancún Femenil.
+• Durante 10 años lideró los procesos de formación, desarrollo y capacitación de la Federación Argentina de Básquetbol, entrenando y participando en tres Campeonatos Mundiales Juveniles.
+• Además, asesorando a la Federación Argentina en el desarrollo de jornadas técnicas de capacitación y diseñando el Programa de Acondicionamiento Físico argentino.
+• Realiza trabajos de Soporte Técnico en Academias y Clubes Deportivos, como también Coaching Deportivo a Jugadores de diferentes Ligas del Mundo.
+• Ha dictado conferencias y campamentos de entrenamientos en Básquetbol en Instituciones Gubernamentales, Universidades y Profesorados de Educación Física de todo Latinoamérica y España."
+            >
+              Ver perfil completo →
+            </button>
+          </article>
+
+          <article class="equipo-card">
+            <div>
+              <div class="integrante-photo-frame">
+                <img src="ivan.jpg" alt="MBA Iván Olano Ortega" />
+              </div>
+              <h3 class="equipo-nombre">MBA Iván<br />Olano Ortega</h3>
+              <p class="equipo-rol">Head coach en el Tec de Monterrey campus Estado de México</p>
+            </div>
+            <p class="equipo-resumen-corto">
+              Coach y conferencista con 14 años de experiencia y 5 campeonatos nacionales CONADEIP / ABE Div 1.
+            </p>
+            <button
+              type="button"
+              class="btn-gold-pill"
+              data-perfil="MBA Iván Olano Ortega"
+              data-rol="Head coach en el Tec de Monterrey campus Estado de México"
+              data-bio="• Comunicólogo con maestría en alta dirección. Coach y conferencista con 14 años de experiencia en el básquetbol, guiando a jóvenes a encontrar su enfoque profesional mediante el deporte de alto rendimiento y asesorando coaches a través de su experiencia con mensajes enfocados en liderazgo, esfuerzo y trabajo en equipo.
+• Convencido de que la disciplina, el sacrificio y las conversaciones con propósito son herramientas capaces de transformar personas.
+• 5 veces campeón con la categoría juvenil C (CONADEIP) y campeón en ABE Div 1 femenil."
+            >
+              Ver perfil completo →
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SERVICIOS -->
+    <section id="vista-servicios" class="vista page-section">
+      <div class="container">
+        <h1 class="page-title">Servicios y formación</h1>
+        <p class="page-subtitle">
+          Programas, talleres teórico-prácticos y espacios de capacitación diseñados para trasladar la teoría
+          a la práctica real del deporte.
+        </p>
+
+        <div class="cards-dark-grid">
+          <div class="service-box">
+            <div>
+              <span class="service-tag">Formación Continua</span>
+              <h3>Capacitación y cursos</h3>
+              <p>Actualización constante para entrenadores, preparadores físicos, docentes y estudiantes de ciencias del deporte.</p>
+              <ul class="service-bullets">
+                <li>Metodología del entrenamiento por etapas</li>
+                <li>Planificación física y prevención de lesiones</li>
+                <li>Psicología deportiva y gestión de grupos</li>
+              </ul>
+            </div>
+            <div>
+              <button type="button" class="btn-gold-pill" data-ir="contacto" data-motivo="Servicios y formación">Solicitar información →</button>
+            </div>
+          </div>
+
+          <div class="service-box">
+            <div>
+              <span class="service-tag">Aplicación Directa</span>
+              <h3>Talleres teórico-prácticos</h3>
+              <p>Sesiones aplicadas que conectan conceptos metodológicos con situaciones reales de entrenamiento y cancha.</p>
+              <ul class="service-bullets">
+                <li>Prácticas online y análisis de situaciones reales</li>
+                <li>Diseño de tareas y progresiones técnico-tácticas</li>
+                <li>Intercambio directo con especialistas invitados</li>
+              </ul>
+            </div>
+            <div>
+              <button type="button" class="btn-gold-pill" data-ir="masterclasses">Ver programación →</button>
+            </div>
+          </div>
+
+          <div class="service-box">
+            <div>
+              <span class="service-tag">Consultoría y Gestión</span>
+              <h3>Acompañamiento y proyectos</h3>
+              <p>Asesoría, clínicas y desarrollo de iniciativas deportivas para clubes, escuelas, instituciones y equipos.</p>
+              <ul class="service-bullets">
+                <li>Estructuración de programas formativos</li>
+                <li>Clínicas de tecnificación y campamentos</li>
+                <li>Evaluación y seguimiento de talento deportivo</li>
+              </ul>
+            </div>
+            <div>
+              <button type="button" class="btn-gold-pill" data-ir="proyectos">Explorar proyectos →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. MASTERCLASSES -->
+    <section id="vista-masterclasses" class="vista page-section">
+      <div class="container">
+        <h1 class="page-title">Masterclasses y eventos</h1>
+        <p class="page-subtitle">Espacios de prácticas online con especialistas nacionales e internacionales enfocados en herramientas aplicables en cancha.</p>
+
+        <div class="master-grid">
+          <article class="master-card">
+            <div class="master-banner b1">
+              <span>Baloncesto · Metodología</span>
+              <span class="badge-mode">Prácticas online</span>
+            </div>
+            <div class="master-content">
+              <div>
+                <h3>Dinámicas Ecológicas en la Enseñanza del Baloncesto</h3>
+                <p class="master-meta">👤 Ignacio Rodríguez Maiola</p>
+                <p class="master-meta">📅 30 de enero de 2027</p>
+                <p class="master-resumen">
+                  Explora cómo diseñar entornos de aprendizaje representativos que potencien la toma de decisiones, la percepción y la adaptabilidad del jugador desde etapas formativas hasta el alto rendimiento.
+                </p>
+              </div>
+              <div class="master-footer">
+                <span class="pill-en-linea">Prácticas online</span>
+                <button
+                  type="button"
+                  class="btn-gold-pill"
+                  data-ir="contacto"
+                  data-motivo="Masterclasses y eventos"
+                >
+                  Inscribirme →
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="master-card">
+            <div class="master-banner b2">
+              <span>Preparación Física</span>
+              <span class="badge-mode">Prácticas online</span>
+            </div>
+            <div class="master-content">
+              <div>
+                <h3>Entrenamiento Funcional y Acondicionamiento Físico en Deportes de Conjunto</h3>
+                <p class="master-meta">👤 Ezequiel Lavayen</p>
+                <p class="master-meta">📅 Fecha por confirmar</p>
+                <p class="master-resumen">
+                  Principios prácticos para desarrollar fuerza útil, coordinación, velocidad de reacción y resistencia específica transferible a las demandas reales del juego colectivo.
+                </p>
+              </div>
+              <div class="master-footer">
+                <span class="pill-en-linea">Prácticas online</span>
+                <button
+                  type="button"
+                  class="btn-gold-pill"
+                  data-ir="contacto"
+                  data-motivo="Masterclasses y eventos"
+                >
+                  Apartar lugar →
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="master-card">
+            <div class="master-banner b3">
+              <span>Liderazgo · MBA Iván Olano Ortega</span>
+              <span class="badge-mode">Prácticas online</span>
+            </div>
+            <div class="master-content">
+              <div>
+                <h3>Liderazgo bajo presión</h3>
+                <p class="master-meta">👤 MBA Iván Olano Ortega</p>
+                <p class="master-meta">📅 Sábado 30 de enero · 10:00 am</p>
+                <p class="master-resumen">
+                  Aborda el liderazgo en situaciones de alta exigencia deportiva, desarrollando la toma de decisiones
+                  con claridad bajo presión, la confianza y cohesión del grupo ante la adversidad y la responsabilidad
+                  en los momentos decisivos.
+                </p>
+              </div>
+              <div class="master-footer">
+                <span class="pill-en-linea">Prácticas online</span>
+                <button
+                  type="button"
+                  class="btn-gold-pill"
+                  data-ir="contacto"
+                  data-motivo="Masterclasses y eventos"
+                >
+                  Inscribirme →
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PROYECTOS -->
+    <section id="vista-proyectos" class="vista page-section">
+      <div class="container">
+        <h1 class="page-title">Proyectos deportivos</h1>
+        <p class="page-subtitle">
+          Iniciativas que impulsan la formación, el desarrollo y la experiencia deportiva en distintos contextos.
+        </p>
+
+        <div class="proyectos-grid">
+          <article class="proyecto-card linces-card">
+            <div class="linces-ball-bg" aria-hidden="true"></div>
+            <div class="proyecto-body">
+              <div class="linces-logo-box">
+                <img src="club-linces.jpg" alt="Logo Club Linces" />
+              </div>
+              <h3>Club Linces</h3>
+              <p>Formación y desarrollo integral de jugadores de baloncesto.</p>
+              <ul class="proyecto-list">
+                <li>Entrenamiento técnico-táctico por categorías formativas</li>
+                <li>Acompañamiento físico y mental del deportista</li>
+                <li>Participación en ligas, torneos y fogueos competitivos</li>
+              </ul>
+            </div>
+            <div class="proyecto-footer">
+              <button
+                type="button"
+                class="btn-gold-pill"
+                data-perfil="Club Linces"
+                data-rol="Proyecto Deportivo · Formación en Baloncesto"
+                data-motivo="Club Linces"
+                data-bio="A partir de esta visión surge Club Linces, un proyecto deportivo que busca trasladar esa filosofía al trabajo directo con los deportistas, principalmente a través del baloncesto.
+
+Linces nace con la intención de construir un espacio de formación deportiva integral, donde los jugadores puedan desarrollar sus capacidades físicas, técnicas, tácticas y personales, dentro de un entorno que fomente la disciplina, el compromiso, el respeto y el trabajo en equipo."
+              >
+                Conocer más →
+              </button>
+            </div>
+          </article>
+
+          <article class="proyecto-card">
+            <div class="proyecto-body">
+              <div class="proyecto-top">
+                <div class="proyecto-emblem">PE</div>
+                <h3>Proyectos especiales</h3>
+              </div>
+              <p>Clínicas, torneos, campamentos y experiencias deportivas diseñadas a medida.</p>
+              <ul class="proyecto-list">
+                <li>Campamentos intensivos de tecnificación y mejora individual</li>
+                <li>Organización de copas, encuentros y festivales deportivos</li>
+                <li>Alianzas académicas y deportivas con instituciones y clubes</li>
+              </ul>
+            </div>
+            <div class="proyecto-footer">
+              <button
+                type="button"
+                class="btn-gold-pill"
+                data-ir="contacto"
+                data-motivo="Proyectos especiales"
+              >
+                Explorar proyectos →
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CONTACTO -->
+    <section id="vista-contacto" class="vista page-section">
+      <div class="container">
+        <div class="contacto-layout">
+          <div>
+            <h1 class="page-title">Contacto</h1>
+            <p class="page-subtitle" style="margin-bottom: 0.5rem;">
+              Estamos en contacto contigo para resolver dudas sobre inscripciones, entrenamientos en Club Linces o colaboraciones institucionales.
+            </p>
+
+            <ul class="contact-info-list">
+              <li class="contact-info-item">
+                <span class="contact-icon-circle" aria-hidden="true">✆</span>
+                <div>
+                  <div class="contact-label">WhatsApp</div>
+                  <div class="contact-value">
+                    <a href="https://wa.me/5215546540694" target="_blank" rel="noopener noreferrer">
+                      55 4654 0694
+                    </a>
+                  </div>
+                </div>
+              </li>
+
+              <li class="contact-info-item">
+                <span class="contact-icon-circle" aria-hidden="true">✉</span>
+                <div>
+                  <div class="contact-label">Correo electrónico</div>
+                  <div class="contact-value">
+                    <a href="mailto:conecta.fd@yahoo.com">
+                      conecta.fd@yahoo.com
+                    </a>
+                  </div>
+                </div>
+              </li>
+
+              <li class="contact-info-item">
+                <span class="contact-icon-circle" aria-hidden="true">@</span>
+                <div>
+                  <div class="contact-label">Instagram</div>
+                  <div class="contact-value">
+                    <a
+                      href="https://www.instagram.com/fd.mx11?dmpr=Nm1xc2d4MWxjNGE="
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      @fd.mx11
+                    </a>
+                  </div>
+                </div>
+              </li>
+
+              <li class="contact-info-item">
+                <span class="contact-icon-circle" aria-hidden="true">⌖</span>
+                <div>
+                  <div class="contact-label">Zona de operación</div>
+                  <div class="contact-value">Ciudad de México y área metropolitana · Prácticas online a nivel internacional</div>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="contact-cream-card">
+            <h2>Envíanos un mensaje</h2>
+            <p class="contact-form-intro">
+              Completa tus datos y te redirigiremos directamente a nuestro WhatsApp con tu consulta lista para enviar.
+            </p>
+            <form id="contactForm">
+              <div class="field-group">
+                <label for="nombres">Nombres *</label>
+                <input type="text" id="nombres" name="nombres" required placeholder="Tus nombres" />
+              </div>
+
+              <div class="field-group">
+                <label for="apellidos">Apellidos *</label>
+                <input type="text" id="apellidos" name="apellidos" required placeholder="Tus apellidos" />
+              </div>
+
+              <div class="field-group">
+                <label for="motivo">Motivo del mensaje</label>
+                <select id="motivo" name="motivo">
+                  <option value="">Selecciona una opción</option>
+                  <option value="Masterclasses y eventos">Masterclasses y eventos (Prácticas online)</option>
+                  <option value="Club Linces">Club Linces</option>
+                  <option value="Proyectos especiales">Proyectos especiales</option>
+                  <option value="Servicios y formación">Servicios y formación</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label for="mensaje">Mensaje *</label>
+                <textarea id="mensaje" name="mensaje" rows="4" required placeholder="Cuéntanos en qué podemos apoyarte..."></textarea>
+              </div>
+
+              <button type="submit" class="btn-gold-pill btn-submit-full">
+                Enviar por WhatsApp →
+              </button>
+              <p id="formStatus" class="status-msg" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal para perfil del equipo o información de proyecto -->
+  <div id="perfilModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalNombre">
+    <div class="modal-box">
+      <button type="button" class="modal-close" id="cerrarModal" aria-label="Cerrar">✕</button>
+      <h3 id="modalNombre" style="font-family: var(--font-display); font-size: 1.65rem;"></h3>
+      <p id="modalRol" class="modal-rol"></p>
+      <p id="modalBio" class="modal-desc"></p>
+      <div id="modalActions" class="modal-actions" style="display: none;">
+        <button type="button" id="modalContactoBtn" class="btn-outline-pill">
+          Contactar sobre Club Linces →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>
+      <strong>Formación Deportiva</strong> — «El conocimiento crece cuando se comparte» ·
+      WhatsApp: 55 4654 0694 ·
+      <a href="mailto:conecta.fd@yahoo.com">conecta.fd@yahoo.com</a> ·
+      <a href="https://www.instagram.com/fd.mx11?dmpr=Nm1xc2d4MWxjNGE=" target="_blank" rel="noopener noreferrer">@fd.mx11</a>
+    </p>
+  </footer>
+
+  <script>
+    const vistas = document.querySelectorAll(".vista");
+    const vistaInicio = document.getElementById("vista-inicio");
+    const navButtons = document.querySelectorAll(".nav-link-btn");
+    const irButtons = document.querySelectorAll("[data-ir]");
+
+    function mostrarVista(nombre) {
+      vistas.forEach((v) => {
+        const esActiva = v.id === `vista-${nombre}`;
+        v.classList.toggle("activa", esActiva);
+        v.style.display = esActiva ? (v.id === "vista-inicio" ? "flex" : "block") : "none";
+      });
+
+      if (vistaInicio && nombre !== "inicio") {
+        vistaInicio.classList.remove("activa");
+        vistaInicio.style.display = "none";
+      }
+
+      navButtons.forEach((btn) => {
+        btn.classList.toggle("activa", btn.dataset.ir === nombre);
+      });
+
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    mostrarVista("inicio");
+
+    irButtons.forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        const destino = btn.dataset.ir;
+        if (!destino) return;
+
+        if (btn.dataset.motivo) {
+          const selectMotivo = document.getElementById("motivo");
+          if (selectMotivo) {
+            selectMotivo.value = btn.dataset.motivo;
+          }
+        }
+
+        mostrarVista(destino);
+      });
+    });
+
+    // Modal de perfil del equipo / detalles de proyecto
+    const modal = document.getElementById("perfilModal");
+    const modalNombre = document.getElementById("modalNombre");
+    const modalRol = document.getElementById("modalRol");
+    const modalBio = document.getElementById("modalBio");
+    const modalActions = document.getElementById("modalActions");
+    const modalContactoBtn = document.getElementById("modalContactoBtn");
+    const cerrarModal = document.getElementById("cerrarModal");
+    let motivoPendienteModal = "";
+
+    document.querySelectorAll("[data-perfil]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        modalNombre.textContent = btn.dataset.perfil;
+        modalRol.textContent = btn.dataset.rol;
+        modalBio.textContent = btn.dataset.bio;
+
+        if (btn.dataset.motivo) {
+          motivoPendienteModal = btn.dataset.motivo;
+          modalActions.style.display = "flex";
+        } else {
+          motivoPendienteModal = "";
+          modalActions.style.display = "none";
+        }
+
+        modal.classList.add("abierto");
+      });
+    });
+
+    modalContactoBtn.addEventListener("click", () => {
+      modal.classList.remove("abierto");
+      const selectMotivo = document.getElementById("motivo");
+      if (selectMotivo && motivoPendienteModal) {
+        selectMotivo.value = motivoPendienteModal;
+      }
+      mostrarVista("contacto");
+    });
+
+    cerrarModal.addEventListener("click", () => modal.classList.remove("abierto"));
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.classList.remove("abierto");
+    });
+
+    // Envío de formulario directo por WhatsApp
+    const contactForm = document.getElementById("contactForm");
+    const formStatus = document.getElementById("formStatus");
+
+    contactForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const nombres = document.getElementById("nombres").value.trim();
+      const apellidos = document.getElementById("apellidos").value.trim();
+      const motivo = document.getElementById("motivo").value || "General";
+      const mensaje = document.getElementById("mensaje").value.trim();
+
+      const texto = `Hola Formación Deportiva, soy ${nombres} ${apellidos}.\nMotivo: ${motivo}\nMensaje: ${mensaje}`;
+      const url = `https://wa.me/5215546540694?text=${encodeURIComponent(texto)}`;
+
+      formStatus.textContent = "Abriendo WhatsApp con tu mensaje listo...";
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+  </script>
+
+</body>
+</html>
